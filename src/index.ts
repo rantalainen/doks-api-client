@@ -456,7 +456,7 @@ export class DoksApiClient {
   /**
    * @returns `document` if document found or `undefined` if document could not be found
    */
-  async buyTradeRegisterByCustomerId(customerId: string): Promise<IDoksActualBeneficiaryDocumentWithMetadata | undefined> {
+  async buyTradeRegisterByCustomerId(customerId: string): Promise<IDoksDocument | undefined> {
     try {
       const document = await this.request('POST', `user/customers/${customerId}/documents/buy/traderegister`, {});
 
