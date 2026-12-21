@@ -471,6 +471,23 @@ export class DoksApiClient {
   }
 
   /**
+   * @returns `document` if report is found or `undefined` if report could not be found
+   */
+  async buyTradeRegisterReportByCustomerId(customerId: string): Promise<IDoksActualBeneficiaryDocumentWithMetadata | undefined> {
+    try {
+      const document = await this.request('POST', `user/customers/${customerId}/documents/buy/traderegisterreport`, {});
+
+      return document;
+    } catch (e: any) {
+      if (e.message?.includes('USER_CUSTOMERS_DOCUMENTS_TRADEREGISTERREPORT_NOT_FOUND_FROM_TRADE_REGISTER')) {
+        return undefined;
+      } else {
+        throw e;
+      }
+    }
+  }
+
+  /**
    * @returns `document` if document found or `undefined` if document could not be found
    */
   async buyAssociationRegisterByCustomerId(customerId: string): Promise<IDoksDocument | undefined> {
